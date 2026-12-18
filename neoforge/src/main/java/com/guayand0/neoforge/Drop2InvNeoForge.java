@@ -36,6 +36,7 @@ public final class Drop2InvNeoForge {
 
         NeoForge.EVENT_BUS.addListener(this::onLivingDrops);
         NeoForge.EVENT_BUS.addListener(this::onEntityInteract);
+        NeoForgeModDisplayCompat.registerIfAvailable(modContainer);
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, new IConfigScreenFactory() {
             @Override
             public Screen createScreen(ModContainer container, Screen parent) {

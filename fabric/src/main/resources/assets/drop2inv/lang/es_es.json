@@ -1,5 +1,12 @@
 {
   "drop2inv.title": "Drop2Inv",
+  "drop2inv.mod_description": "Envía los objetos de bloques, entidades, contenedores y criaturas derrotadas directamente a tu inventario.",
+  "neoforge.screen.mods.info.description.drop2inv": "Envía los objetos de bloques, entidades, contenedores y criaturas derrotadas directamente a tu inventario.",
+  "fml.menu.mods.info.description.drop2inv": "Envía los objetos de bloques, entidades, contenedores y criaturas derrotadas directamente a tu inventario.\n\nModrinth: https://modrinth.com/mod/drop2inv\nGithub: https://github.com/Guayand0/Minecraft-Mod-Drop2Inv\nWebsite: https://www.guayando.dev/projects/minecraft/mods/drop2inv/\nDiscord: https://discord.com/invite/vjZ6ZvZFkv",
+  "drop2inv.links.01": "Modrinth",
+  "drop2inv.links.02": "Github",
+  "drop2inv.links.03": "Website",
+  "drop2inv.links.04": "Discord",
 
 
   "drop2inv.no_cloth_config.L1": "Cloth Config no está instalado",

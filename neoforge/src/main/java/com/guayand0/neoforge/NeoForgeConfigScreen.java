@@ -135,10 +135,10 @@ public final class NeoForgeConfigScreen extends Screen {
         int specialY = specialTop + 22;
         int gap = 8;
         int columnWidth = (sectionWidth() - gap) / 2;
-        addToggle(left, specialY, columnWidth, Component.translatable("drop2inv.category.entities.special.special_minecarts"), () -> workingCopy.entities.special_minecarts, value -> workingCopy.entities.special_minecarts = value);
-        addToggle(left + columnWidth + gap, specialY, columnWidth, Component.translatable("drop2inv.category.entities.special.item_frames"), () -> workingCopy.entities.item_frames, value -> workingCopy.entities.item_frames = value);
+        addToggle(left, specialY, columnWidth, Component.translatable("drop2inv.category.containers.special.chest_boats"), () -> workingCopy.entities.chest_boats, value -> workingCopy.entities.chest_boats = value);
+        addToggle(left + columnWidth + gap, specialY, columnWidth, Component.translatable("drop2inv.category.entities.special.special_minecarts"), () -> workingCopy.entities.special_minecarts, value -> workingCopy.entities.special_minecarts = value);
         addToggle(left, specialY + ROW_HEIGHT + 2, columnWidth, Component.translatable("drop2inv.category.entities.special.armor_stand"), () -> workingCopy.entities.armor_stand, value -> workingCopy.entities.armor_stand = value);
-        addToggle(left + columnWidth + gap, specialY + ROW_HEIGHT + 2, columnWidth, Component.translatable("drop2inv.category.containers.special.chest_boats"), () -> workingCopy.entities.chest_boats, value -> workingCopy.entities.chest_boats = value);
+        addToggle(left + columnWidth + gap, specialY + ROW_HEIGHT + 2, columnWidth, Component.translatable("drop2inv.category.entities.special.item_frames"), () -> workingCopy.entities.item_frames, value -> workingCopy.entities.item_frames = value);
     }
 
     private void buildEntitiesTab(int left, int top) {

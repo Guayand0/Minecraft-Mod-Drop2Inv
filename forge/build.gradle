@@ -76,7 +76,7 @@ processResources {
 jar {
     manifest {
         attributes(
-                'MixinConfigs': 'drop2inv.mixins.json'
+                'MixinConfigs': 'drop2inv-common.mixins.json,drop2inv-forge.mixins.json'
         )
     }
 }

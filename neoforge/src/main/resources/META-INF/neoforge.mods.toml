@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
-issueTrackerURL = "https://github.com/Guayand0/Minecraft-Mod-Fabric-Drop2Inv/issues"
+issueTrackerURL = "https://github.com/Guayand0/Minecraft-Mod-Drop2Inv/issues"
 license = "Apache-2.0"
 
 [[mods]]
@@ -8,10 +8,22 @@ modId = "drop2inv"
 version = "${version}"
 displayName = "Drop2Inv"
 displayURL = "https://modrinth.com/mod/drop2inv"
+modUrl = "https://modrinth.com/mod/drop2inv"
 authors = "Guayand0"
-description = "${description}"
+description = '''
+Send drops from blocks, entities, containers and defeated mobs directly to your inventory.
+
+Modrinth: https://modrinth.com/mod/drop2inv
+Github: https://github.com/Guayand0/Minecraft-Mod-Drop2Inv
+Website: https://www.guayando.dev/projects/minecraft/mods/drop2inv/
+Discord: https://discord.com/invite/vjZ6ZvZFkv
+'''
 iconFile = "assets/drop2inv/icon.png"
+bannerFile = "assets/drop2inv/icon.png"
 logoFile = "assets/drop2inv/icon.png"
+
+[[mixins]]
+config = "drop2inv-common.mixins.json"
 
 [[mixins]]
 config = "drop2inv-neoforge.mixins.json"
@@ -26,6 +38,6 @@ side = "BOTH"
 [[dependencies.drop2inv]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[26.1,)"
+versionRange = "[26.1,26.5)"
 ordering = "NONE"
 side = "BOTH"

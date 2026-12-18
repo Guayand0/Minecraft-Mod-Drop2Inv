@@ -1,7 +1,8 @@
 {
-  "parent": "drop2inv-common.mixins.json",
-  "package": "dev.guayand0.drop2inv.mixin",
+  "required": false,
+  "package": "com.guayand0.forge.mixin",
+  "compatibilityLevel": "JAVA_21",
   "client": [
-    "client.forge.AbstractContainerScreenMixin"
+    "ModListScreenMixin"
   ]
 }

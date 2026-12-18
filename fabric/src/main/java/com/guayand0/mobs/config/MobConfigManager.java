@@ -5,7 +5,6 @@ import com.guayand0.config.Drop2InvConfig;
 import com.guayand0.config.Drop2InvConfigManager;
 import com.guayand0.mobs.MobCategory;
 
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -31,13 +30,7 @@ public class MobConfigManager {
 
     public void load(Path path) {
         try {
-            if (!Files.exists(path)) {
-                Files.createDirectories(path.getParent());
-
-                try (InputStream in = getClass().getClassLoader().getResourceAsStream("mobs.default.json")) {
-                    Files.copy(in, path);
-                }
-            }
+            MobConfigUpdater.addMissing(path);
 
             MobConfigManager loaded = new Gson().fromJson(Files.readString(path), MobConfigManager.class);
             this.passive.clear();

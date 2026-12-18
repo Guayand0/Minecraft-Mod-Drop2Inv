@@ -22,13 +22,18 @@ allprojects {
     }
 }
 
-tasks.register('universalJar', Jar) {
+tasks.register('multiloaderJar', Jar) {
     group = 'build'
-    description = 'Builds a dual-loader jar that contains the enabled loader metadata.'
-    archiveBaseName.set("${findProperty('project_base_name')}-universal")
+    description = 'Builds a multiloader jar containing the enabled loader metadata.'
+    archiveBaseName.set("${findProperty('project_base_name')}-multiloader")
     archiveVersion.set(project.version.toString())
     archiveClassifier.set('')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    if (enabledPlatforms.contains('forge')) {
+        manifest {
+            attributes('MixinConfigs': 'drop2inv-common.mixins.json,drop2inv-forge.mixins.json')
+        }
+    }
 
     if (hasFabricRuntime && project.findProject(':fabric') != null) {
         dependsOn ':fabric:jar'
@@ -73,5 +78,5 @@ tasks.named('build') {
     if (enabledPlatforms.contains('quilt') && project.findProject(':fabric') != null) {
         dependsOn tasks.named('quiltJar')
     }
-    dependsOn tasks.named('universalJar')
+    dependsOn tasks.named('multiloaderJar')
 }

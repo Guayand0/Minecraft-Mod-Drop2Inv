@@ -26,15 +26,15 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.util.function.Predicate;
 
 @Mod(Drop2InvCommon.MOD_ID)
 public final class Drop2InvForge {
 
-    public Drop2InvForge() {
+    public Drop2InvForge(FMLJavaModLoadingContext context) {
         Drop2InvCommon.init(java.nio.file.Path.of("config"));
         Drop2InvCommon.initClient(java.nio.file.Path.of("config"));
 
@@ -43,7 +43,7 @@ public final class Drop2InvForge {
         LivingDropsEvent.BUS.addListener((Predicate<LivingDropsEvent>) this::onLivingDrops);
         PlayerInteractEvent.EntityInteractSpecific.BUS.addListener((Predicate<PlayerInteractEvent.EntityInteractSpecific>) this::onEntityInteract);
 
-        ModLoadingContext.get().registerExtensionPoint(
+        context.registerExtensionPoint(
                 ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ForgeConfigScreen(parent))
         );

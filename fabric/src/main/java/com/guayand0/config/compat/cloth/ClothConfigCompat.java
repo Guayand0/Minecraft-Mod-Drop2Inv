@@ -19,6 +19,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Consumer;
 
 public class ClothConfigCompat {
 
@@ -36,6 +37,10 @@ public class ClothConfigCompat {
                 .setSavingRunnable(clothConfig::saveToManager);
 
         ConfigEntryBuilder entry = builder.entryBuilder();
+        Consumer<Boolean> saveChestBoats = saveIfChanged(config.entities.chest_boats, value -> config.entities.chest_boats = value);
+        Consumer<Boolean> saveSpecialMinecarts = saveIfChanged(config.entities.special_minecarts, value -> config.entities.special_minecarts = value);
+        Consumer<Boolean> saveArmorStand = saveIfChanged(config.entities.armor_stand, value -> config.entities.armor_stand = value);
+        Consumer<Boolean> saveItemFrames = saveIfChanged(config.entities.item_frames, value -> config.entities.item_frames = value);
 
         ConfigCategory general = builder.getOrCreateCategory(Component.translatable(CONFIG_VALUE + "general"));
         general.addEntry(
@@ -190,7 +195,7 @@ public class ClothConfigCompat {
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.chest_boats"), config.entities.chest_boats)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.chest_boats.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.chest_boats)
-                        .setSaveConsumer(v -> config.entities.chest_boats = v).build()
+                        .setSaveConsumer(saveChestBoats).build()
         );
         entitiesSpecial.add(
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.minecarts"), config.entities.minecarts)
@@ -202,19 +207,19 @@ public class ClothConfigCompat {
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.special_minecarts"), config.entities.special_minecarts)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.special_minecarts.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.special_minecarts)
-                        .setSaveConsumer(v -> config.entities.special_minecarts = v).build()
-        );
-        entitiesSpecial.add(
-                entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand"), config.entities.armor_stand)
-                        .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand.@Tooltip"))
-                        .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.armor_stand)
-                        .setSaveConsumer(v -> config.entities.armor_stand = v).build()
+                        .setSaveConsumer(saveSpecialMinecarts).build()
         );
         entitiesSpecial.add(
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.item_frames"), config.entities.item_frames)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.item_frames.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.item_frames)
-                        .setSaveConsumer(v -> config.entities.item_frames = v).build()
+                        .setSaveConsumer(saveItemFrames).build()
+        );
+        entitiesSpecial.add(
+                entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand"), config.entities.armor_stand)
+                        .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand.@Tooltip"))
+                        .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.armor_stand)
+                        .setSaveConsumer(saveArmorStand).build()
         );
         entities.addEntry(entitiesSpecial.build());
 
@@ -330,28 +335,36 @@ public class ClothConfigCompat {
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "containers.special.chest_boats"), config.entities.chest_boats)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "containers.special.chest_boats.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.chest_boats)
-                        .setSaveConsumer(v -> config.entities.chest_boats = v).build()
+                        .setSaveConsumer(saveChestBoats).build()
         );
         containersEntitySpecial.add(
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.special_minecarts"), config.entities.special_minecarts)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.special_minecarts.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.special_minecarts)
-                        .setSaveConsumer(v -> config.entities.special_minecarts = v).build()
-        );
-        containersEntitySpecial.add(
-                entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.item_frames"), config.entities.item_frames)
-                        .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.item_frames.@Tooltip"))
-                        .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.item_frames)
-                        .setSaveConsumer(v -> config.entities.item_frames = v).build()
+                        .setSaveConsumer(saveSpecialMinecarts).build()
         );
         containersEntitySpecial.add(
                 entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand"), config.entities.armor_stand)
                         .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.armor_stand.@Tooltip"))
                         .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.armor_stand)
-                        .setSaveConsumer(v -> config.entities.armor_stand = v).build()
+                        .setSaveConsumer(saveArmorStand).build()
+        );
+        containersEntitySpecial.add(
+                entry.startBooleanToggle(Component.translatable(CONFIG_VALUE + "entities.special.item_frames"), config.entities.item_frames)
+                        .setTooltip(Component.translatable(CONFIG_VALUE + "entities.special.item_frames.@Tooltip"))
+                        .setDefaultValue(Drop2InvConfig.DEFAULTS.entities.item_frames)
+                        .setSaveConsumer(saveItemFrames).build()
         );
         containers.addEntry(containersEntitySpecial.build());
 
         return builder.build();
+    }
+
+    private static Consumer<Boolean> saveIfChanged(boolean initialValue, Consumer<Boolean> saveConsumer) {
+        return value -> {
+            if (value != initialValue) {
+                saveConsumer.accept(value);
+            }
+        };
     }
 }

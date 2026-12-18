@@ -34,7 +34,10 @@ public final class EntityDropUtils {
         }
 
         String path = identifier.getPath();
-        return config.entities.boats && ((path.endsWith("_boat")) || (path.endsWith("_raft")));
+        boolean chestBoat = path.endsWith("_chest_boat") || path.endsWith("_chest_raft");
+        return config.entities.boats
+                && !chestBoat
+                && (path.endsWith("_boat") || path.endsWith("_raft"));
     }
 
     public static boolean isConfiguredChestBoat(Entity entity, Drop2InvConfig config) {
